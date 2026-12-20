@@ -5,3 +5,5 @@ dist/
 .slidev/
 .atl/
 shots/
+previews/*.png
+previews/index.html

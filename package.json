@@ -7,7 +7,7 @@
     "dev": "slidev --open false",
     "build": "slidev build",
     "export": "slidev export --wait 3000",
-    "aws-icons": "node scripts/aws-icons.mjs",
+    "icons": "node scripts/icons.mjs",
     "check-diagrams": "node scripts/check-diagrams.mjs",
     "shoot": "node scripts/shoot.mjs",
     "test": "node --test scripts/*.test.mjs"

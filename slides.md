@@ -71,6 +71,8 @@ Puente: "¿en qué lenguajes existe?".
 -->
 
 ---
+layout: kicker
+kicker: "Los lenguajes"
 block: Problema
 minute: 5–7
 ---
@@ -86,6 +88,10 @@ Puente: "empecemos por los logs".
 -->
 
 ---
+layout: kicker
+kicker: "Herramienta 1/4 · Logger"
+analogy: "Caja de herramientas"
+analogyLabel: "analogía"
 block: Herramientas
 minute: 7–10
 ---
@@ -107,6 +113,10 @@ Puente: "ahora, ¿qué hizo esa petición?".
 -->
 
 ---
+layout: kicker
+kicker: "Herramienta 2/4 · Tracer"
+analogy: "Caja de herramientas"
+analogyLabel: "analogía"
 block: Herramientas
 minute: 10–13
 ---
@@ -129,6 +139,10 @@ Puente: "y los números del negocio".
 -->
 
 ---
+layout: kicker
+kicker: "Herramienta 3/4 · Metrics"
+analogy: "Caja de herramientas"
+analogyLabel: "analogía"
 block: Herramientas
 minute: 13–16
 ---
@@ -151,6 +165,10 @@ Puente: "¿y si la misma petición llega dos veces?".
 -->
 
 ---
+layout: kicker
+kicker: "Herramienta 4/4 · Idempotency"
+analogy: "Caja de herramientas"
+analogyLabel: "analogía"
 block: Herramientas
 minute: 16–18
 ---
@@ -168,6 +186,8 @@ Puente: "hay más herramientas en la caja".
 -->
 
 ---
+layout: kicker
+kicker: "Y hay más"
 block: Cierre
 minute: 18–19
 ---

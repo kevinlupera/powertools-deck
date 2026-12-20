@@ -5,7 +5,7 @@
   "nodes": [
     { "id": "apigw", "label": "API Gateway", "sub": "petición", "icon": "Amazon-API-Gateway" },
     { "id": "lambda", "label": "Lambda", "sub": "idempotent", "icon": "AWS-Lambda", "accent": true },
-    { "id": "ddb", "label": "DynamoDB", "sub": "resultado guardado", "icon": "Amazon-DynamoDB" }
+    { "id": "ddb", "label": "DynamoDB", "sub": "resultado", "icon": "Amazon-DynamoDB" }
   ],
   "edges": [
     { "from": "apigw", "to": "lambda", "kind": "flow" },

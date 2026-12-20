@@ -3,9 +3,9 @@ theme: default
 title: "Lambda en producción sin reinventar la rueda"
 info: "Introducción a Powertools for AWS Lambda para devs nuevos en Lambda."
 author: "Kevin Lupera"
-colorSchema: auto
+colorSchema: dark
 fonts:
-  sans: Inter
+  sans: JetBrains Mono
   mono: JetBrains Mono
 htmlAttrs:
   lang: es

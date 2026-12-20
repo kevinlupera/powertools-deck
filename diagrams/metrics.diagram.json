@@ -1,0 +1,14 @@
+{
+  "title": "Lambda con Metrics escribe métricas EMF en stdout y CloudWatch las convierte en métricas",
+  "card": "tall",
+  "legend": { "flow": "fluye" },
+  "nodes": [
+    { "id": "lambda", "label": "Lambda", "sub": "log_metrics", "icon": "AWS-Lambda", "accent": true },
+    { "id": "stdout", "label": "stdout", "sub": "formato EMF" },
+    { "id": "cw", "label": "CloudWatch", "sub": "métricas", "icon": "Amazon-CloudWatch" }
+  ],
+  "edges": [
+    { "from": "lambda", "to": "stdout", "kind": "flow" },
+    { "from": "stdout", "to": "cw", "kind": "flow" }
+  ]
+}

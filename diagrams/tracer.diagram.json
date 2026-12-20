@@ -1,0 +1,10 @@
+{
+  "title": "Lambda con Tracer envía trazas a AWS X-Ray",
+  "card": "tall",
+  "legend": { "flow": "envía" },
+  "nodes": [
+    { "id": "lambda", "label": "Lambda", "sub": "capture_lambda_handler", "icon": "AWS-Lambda", "accent": true },
+    { "id": "xray", "label": "AWS X-Ray", "sub": "trazas", "icon": "AWS-X-Ray" }
+  ],
+  "edges": [{ "from": "lambda", "to": "xray", "label": "segmentos", "kind": "flow" }]
+}

@@ -210,7 +210,7 @@ minute: 18–19
 
 # Cada herramienta usa un servicio de AWS
 
-<Embed src="diagrams/powertools.html" title="Lambda con Powertools: Logger, Tracer, Metrics e Idempotency y los servicios de AWS que usan" />
+<Embed src="diagrams/powertools.html" title="Lambda con Powertools: Logger, Tracer, Metrics e Idempotency y los servicios de AWS que usan" theme="dark" />
 
 <!--
 Diagrama interactivo hecho con Archify (clic en los nodos para explorar). Fuente: https://docs.aws.amazon.com/powertools/python/latest/ (consultado 2026-12-20).

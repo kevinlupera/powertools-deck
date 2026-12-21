@@ -6,11 +6,14 @@
 // ponytail: contrast reads the first painted layer under each text's center; gradients and images count as unknown.
 import { createServer } from 'node:http'
 import { once } from 'node:events'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 import { chromium } from 'playwright-chromium'
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' }
+// A failed or skipped build leaves an old dist/ behind; auditing it would pass for the wrong deck.
+const [built, edited] = await Promise.all([stat('dist/index.html'), stat('slides.md')]).catch(() => { console.error('shoot: dist/index.html or slides.md missing; run pnpm build first'); process.exit(2) })
+if (built.mtimeMs < edited.mtimeMs) { console.error('shoot: dist/ is older than slides.md; run pnpm build first'); process.exit(2) }
 // Serves dist/ to this machine only; any path that resolves outside dist/ (e.g. %2e%2e/) is refused.
 const root = resolve('dist')
 const server = createServer(async (req, res) => {
@@ -53,11 +56,12 @@ async function audit() {
   const seen = new Set()
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement
-    if (!walker.currentNode.textContent.trim() || seen.has(el)) continue
+    if (!walker.currentNode.textContent.replace(/[\s\u200b]/g, '') || seen.has(el)) continue // blank or zero-width spaces (KaTeX struts)
     seen.add(el)
     const box = el.getBoundingClientRect()
     const cs = getComputedStyle(el)
     if (!box.width || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue
+    if (box.width <= 1 || box.height <= 1 || el.closest('.katex-mathml')) continue // sr-only and KaTeX's MathML copy are not on the slide
     const svg = el instanceof SVGElement
     const fg = rgb(svg ? cs.fill : cs.color)
     // Painted layers under the text center (SVG shape fills, HTML backgrounds), top-down until an opaque one,
@@ -98,7 +102,8 @@ async function audit() {
       const card = el.closest('g:has(> rect)')?.querySelector(':scope > rect')
       if (card && out(g, card.getBoundingClientRect())) issues.push(`overflows its box: "${text}"`)
     }
-    for (let a = el; a && a !== root && !(a instanceof SVGElement); a = a.parentElement) {
+    // KaTeX sizes its own glyph boxes (tall symbols exceed their clipping boxes by design): skip the box check, keep font and contrast.
+    for (let a = el.closest('.katex') ? null : el; a && a !== root && !(a instanceof SVGElement); a = a.parentElement) {
       const s = getComputedStyle(a)
       const bgPaint = rgb(s.backgroundColor)
       const hasBorder = parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0

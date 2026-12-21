@@ -4,6 +4,8 @@ title: "Lambda en producción sin reinventar la rueda"
 info: "Introducción a Powertools for AWS Lambda para devs nuevos en Lambda."
 author: "Kevin Lupera"
 colorSchema: dark
+duration: 20min
+timer: countdown
 fonts:
   sans: JetBrains Mono
   mono: JetBrains Mono
@@ -11,6 +13,13 @@ htmlAttrs:
   lang: es
 routerMode: hash
 favicon: favicon.svg
+seoMeta:
+  ogTitle: "Lambda en producción sin reinventar la rueda"
+  ogDescription: "Powertools for AWS Lambda: Logger, Tracer, Metrics e Idempotency."
+  ogImage: https://kevinlupera.github.io/powertools-deck/og.png
+  ogUrl: https://kevinlupera.github.io/powertools-deck/
+  twitterCard: summary_large_image
+  twitterImage: https://kevinlupera.github.io/powertools-deck/og.png
 transition: slide-left
 layout: cover
 block: Apertura
@@ -98,17 +107,20 @@ minute: 7–10
 
 # Logger convierte cada log en JSON estructurado
 
-Un logger opinado: la salida es JSON.
+Un logger opinado: la salida es JSON. Pulsa ▶ para ejecutarlo aquí mismo.
 
-```python
-logger = Logger()
-@logger.inject_lambda_context
-def lambda_handler(event: dict, context: LambdaContext) -> str:
+```python {monaco-run} {autorun:false}
+import micropip
+await micropip.install("aws-lambda-powertools")
+from aws_lambda_powertools import Logger
+logger = Logger(service="payments")
+logger.info("pago recibido")
 ```
 
 <!--
 Fuente: https://docs.aws.amazon.com/powertools/python/latest/core/logger/ (consultado 2026-12-20).
-Un decorador añade el contexto de Lambda a cada línea de log.
+Demo en vivo: Pyodide ejecuta Powertools en el navegador (necesita red la primera vez; ensayar antes en línea).
+En una Lambda real el decorador es `@logger.inject_lambda_context` sobre el handler y añade el contexto de Lambda a cada línea.
 Puente: "ahora, ¿qué hizo esa petición?".
 -->
 
@@ -188,28 +200,21 @@ Puente: "hay más herramientas en la caja".
 ---
 layout: kicker
 kicker: "Y hay más"
+layout: kicker
+kicker: "La caja completa"
+analogy: "Caja de herramientas"
+analogyLabel: "analogía"
 block: Cierre
 minute: 18–19
 ---
 
-# Cuando lo necesites hay más herramientas
+# Cada herramienta usa un servicio de AWS
 
-<div class="grid grid-cols-3 gap-4">
-  <div class="card"><strong>Event Handler</strong><p>Rutas para API Gateway, ALB y más</p></div>
-  <div class="card"><strong>Parameters</strong><p>Parámetros y secretos con caché</p></div>
-  <div class="card"><strong>Batch Processing</strong><p>Fallos parciales en SQS y streams</p></div>
-  <div class="card"><strong>Parser</strong><p>Validación con Pydantic</p></div>
-  <div class="card"><strong>Feature Flags</strong><p>Reglas para activar funciones</p></div>
-</div>
-
-<style>
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
-.card strong { font-size: 18px; }
-.card p { font-size: 14px; margin: 4px 0 0; }
-</style>
+<Embed src="diagrams/powertools.html" title="Lambda con Powertools: Logger, Tracer, Metrics e Idempotency y los servicios de AWS que usan" />
 
 <!--
-Fuente: https://docs.aws.amazon.com/powertools/python/latest/ (consultado 2026-12-20).
+Diagrama interactivo hecho con Archify (clic en los nodos para explorar). Fuente: https://docs.aws.amazon.com/powertools/python/latest/ (consultado 2026-12-20).
+Y hay más herramientas: Event Handler (rutas para API Gateway, ALB y más), Parameters (parámetros y secretos con caché), Batch Processing (fallos parciales en SQS y streams), Parser (validación con Pydantic) y Feature Flags (reglas para activar funciones).
 Puente: "para empezar solo necesitás una línea".
 -->
 
@@ -222,6 +227,8 @@ minute: 19–20
 # Empezá hoy con una línea
 
 `pip install "aws-lambda-powertools"`
+
+Y hay más: Event Handler, Parameters, Batch Processing, Parser y Feature Flags.
 
 https://github.com/aws-powertools
 
